@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis apps</title>
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --surface: #ffffff;
+    --text: #14202b;
+    --muted: #5b6b79;
+    --accent: #1f6feb;
+    --accent-text: #ffffff;
+    --border: #d6dde4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10161c;
+      --surface: #19222b;
+      --text: #e8eef3;
+      --muted: #93a3b1;
+      --accent: #58a6ff;
+      --accent-text: #0b1218;
+      --border: #2a3641;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 48px 20px;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 0 0 6px; }
+  p.sub { color: var(--muted); margin: 0 0 28px; }
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  a.app {
+    display: block;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a.app:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  #empty { color: var(--muted); display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mis apps</h1>
+  <p class="sub">Haz clic en una app para abrirla.</p>
+  <input id="q" type="search" placeholder="Buscar app" aria-label="Buscar app">
+  <div id="apps"></div>
+  <p id="empty">No hay apps que coincidan con la búsqueda.</p>
+</main>
+
+<script>
+  // ✏️ Para añadir una app, agrega una línea nueva aquí:
+  const apps = [
+    { title: "Ebook", url: "https://alvarato.github.io/Ebook-online/" },
+    { title: "Padel-Board", url: "https://alvarato.github.io/Padel-Tactic-Board/" },
+  ];
+
+  const box = document.getElementById("apps");
+  const empty = document.getElementById("empty");
+
+  function render(filter = "") {
+    box.innerHTML = "";
+    const list = apps.filter(a => a.title.toLowerCase().includes(filter.toLowerCase()));
+    list.forEach(a => {
+      const link = document.createElement("a");
+      link.className = "app";
+      link.href = a.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = a.title;
+      box.appendChild(link);
+    });
+    empty.style.display = list.length ? "none" : "block";
+  }
+
+  document.getElementById("q").addEventListener("input", e => render(e.target.value));
+  render();
+</script>
+</body>
+</html>
